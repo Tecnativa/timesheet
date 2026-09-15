@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Tecnativa - Juan Carlos Oñate
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="timesheet_view_grid" model="ir.ui.view">
+        <field name="name">account.analytic.line.grid_view</field>
+        <field name="model">account.analytic.line</field>
+        <field name="type">grid_view</field>
+        <field name="arch" type="xml">
+            <grid_view string="Timesheets" editable="1">
+                <field name="project_id" type="row" />
+                <field name="task_id" type="row" />
+                <field name="date" type="col">
+                    <range name="day" string="Day" span="day" step="day" />
+                    <range
+                        name="week"
+                        string="Week"
+                        span="week"
+                        step="day"
+                        default="1"
+                    />
+                    <range name="month" string="Month" span="month" step="day" />
+                </field>
+                <field name="unit_amount" type="measure" widget="float_time" />
+            </grid_view>
+        </field>
+    </record>
+    <record id="timesheet_view_grid_by_employee" model="ir.ui.view">
+        <field name="name">account.analytic.line.grid_view.employee</field>
+        <field name="model">account.analytic.line</field>
+        <field name="type">grid_view</field>
+        <field name="inherit_id" ref="timesheet_view_grid" />
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <field name="project_id" type="row" position="before">
+                <field name="employee_id" type="row" section="1" />
+            </field>
+        </field>
+    </record>
+    <record id="hr_timesheet.act_hr_timesheet_line" model="ir.actions.act_window">
+        <field name="view_mode">grid_view,list,form,kanban,pivot,graph</field>
+    </record>
+    <record id="act_hr_timesheet_line_view_grid" model="ir.actions.act_window.view">
+        <field name="sequence" eval="0" />
+        <field name="view_mode">grid_view</field>
+        <field name="view_id" ref="timesheet_view_grid" />
+        <field name="act_window_id" ref="hr_timesheet.act_hr_timesheet_line" />
+    </record>
+    <record id="hr_timesheet.timesheet_action_all" model="ir.actions.act_window">
+        <field name="view_mode">grid_view,list,form,kanban,pivot,graph</field>
+    </record>
+    <record id="timesheet_action_all_view_grid" model="ir.actions.act_window.view">
+        <field name="sequence" eval="0" />
+        <field name="view_mode">grid_view</field>
+        <field name="view_id" ref="timesheet_view_grid_by_employee" />
+        <field name="act_window_id" ref="hr_timesheet.timesheet_action_all" />
+    </record>
+</odoo>
